@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Dev Terminal</title>
+  <style>
+    body {
+      background: black;
+      color: #ccc;
+      font-family: monospace;
+      margin: 0;
+    }
+    #terminal {
+      padding: 10px;
+      height: calc(100vh - 40px);
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    #input {
+      outline: none;
+      border: none;
+      background: black;
+      color: inherit;
+      font-family: monospace;
+      width: 100%;
+    }
+    iframe {
+      width: 100%;
+      height: 80vh;
+      border: none;
+      background: black;
+    }
+  </style>
+</head>
+<body>
+<div id="terminal"></div>
+<div style="position:fixed;bottom:0;width:100%;background:black;padding:5px;">> <span id="prompt"></span><input id="input" autofocus style="width:90%" /></div>
+
+<script>
+const term = document.getElementById('terminal');
+const input = document.getElementById('input');
+let username = 'user';
+
+function print(text) {
+  const line = document.createElement('div');
+  line.innerHTML = text;
+  term.appendChild(line);
+  term.scrollTop = term.scrollHeight;
+}
+
+function prompt() {
+  print(`<span style="color:#888">${username}@dev:</span>~$`);
+}
+
+prompt();
+input.focus();
+
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const cmd = input.value.trim();
+    input.value = '';
+    if (!cmd) return;
+    print(cmd);
+    runCommand(cmd);
+  }
+});
+
+document.body.addEventListener('click', () => input.focus());
+
+function runCommand(cmd) {
+  switch (cmd) {
+    case 'Help':
+      print(`Commands:
+- Join in my Server Discord
+- Linux.Simulator
+- Color A / Color SetUp
+- HeyCrying
+- PythonRun.0
+- AweSomeGaMes.Net
+- Sudo [username]
+- Matrix
+- Windows96.Online
+- RunDiscordFake.89
+- ImLaunghing`);
+      break;
+
+    case 'Join in my Server Discord':
+      window.open('https://discord.gg/RJavQjeA', '_blank');
+      print('Opening Discord...');
+      break;
+
+    case 'Linux.Simulator':
+      print('Linux Fake OS');
+      print(`${username}@linux:~$ ls`);
+      print('home bin etc dev');
+      break;
+
+    case 'Color A':
+      document.body.style.color = '#00ff00';
+      break;
+
+    case 'Color SetUp':
+      document.body.style.color = '#ccc';
+      break;
+
+    case 'HeyCrying':
+      const gifs = [
+        'https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif',
+        'https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif',
+        'https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif'
+      ];
+      print(`<img src="${gifs[Math.floor(Math.random()*gifs.length)]}" width="300">`);
+      break;
+
+    case 'PythonRun.0':
+      print('Python Runner (fake)');
+      print('>>> print("Hello World")');
+      print('Hello World');
+      break;
+
+    case 'AweSomeGaMes.Net':
+      print(`<iframe src="https://gartic.io/"></iframe>`);
+      break;
+
+    case 'Matrix':
+      let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let out = '';
+      for (let i = 0; i < 300; i++) out += chars[Math.floor(Math.random()*chars.length)];
+      print(out);
+      break;
+
+    case 'Windows96.Online':
+      print(`<iframe src="https://windows96.net"></iframe>`);
+      break;
+
+    case 'RunDiscordFake.89':
+      print('[#general] user: hello');
+      print('[#general] bot: welcome');
+      break;
+
+    case 'ImLaunghing':
+      print('HaHa');
+      break;
+
+    default:
+      if (cmd.startsWith('Sudo ')) {
+        username = cmd.split(' ')[1] || 'root';
+        print(`User set to ${username}`);
+      } else {
+        print('Command not found');
+      }
+  }
+  prompt();
+}
+</script>
+</body>
+</html>
